@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-IARKik/WYDcdgYkyEorLS2VK7BO4uglLNZWeteOsGZA='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Tesla sign-in</title>
+</head>
+<body>
+<p id="msg">Taking you back to Home…</p>
+<p><a href="https://homeserver.tail50f6aa.ts.net/" rel="noreferrer">Continue to Home</a></p>
+<script>(function () {
+  var s = location.search;
+  var ok = s.length > 1 && s.length <= 4096 &&
+    /^\?(code|state|error|error_description|issuer|locale)=[A-Za-z0-9._~%+:\/-]*(&(code|state|error|error_description|issuer|locale)=[A-Za-z0-9._~%+:\/-]*)*$/.test(s);
+  if (ok) {
+    var seen = {};
+    s.slice(1).split("&").forEach(function (p) {
+      var k = p.split("=")[0];
+      if (seen[k]) { ok = false; }
+      seen[k] = true;
+    });
+  }
+  if (ok) { location.replace("https://homeserver.tail50f6aa.ts.net/tesla/callback" + s); }
+  else { document.getElementById("msg").textContent = "This link is not a Tesla sign-in reply. Start again from Home."; }
+})();</script>
+</body>
+</html>
